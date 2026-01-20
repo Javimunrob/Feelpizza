@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feel Pizza — Mood Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #ff7eb6;
+  --yellow: #ffd36e;
+  --mint: #7be0c3;
+  --red: #ff6b6b;
+  --bg: #fff6eb;
+  --card: #ffffff;
+  --text: #333;
+}
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f4f5f7 0%, #eceff3 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+header {
+  padding: 24px 16px 16px;
+  text-align: center;
+  position: relative;
+}
+header::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d0d4db, #b8bcc6);
+}
+header h1 {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ff7eb6, #ff4f9a, #ffd36e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.1), 0 0 8px rgba(255,127,186,0.2);
+  display: inline-block;
+}
+header p {
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* MENU GRID */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding: 20px 16px;
+  max-width: 1200px;
+  margin: auto;
+}
+@media (max-width: 600px) {
+  .menu {
+    grid-template-columns: 1fr 1fr; /* Dos columnas en móvil */
+  }
+}
+
+/* TARJETAS */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+.badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+.happy { background: var(--yellow); color: #6b4a00; }
+.chill { background: var(--mint); }
+.energy { background: var(--red); }
+.focus { background: #6c8cff; }
+.pizza-img {
+  height: 140px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #f7f7f7;
+}
+.pizza-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card h3 { margin: 0; font-size: 18px; }
+.card span { display: block; margin-top: 4px; font-size: 12px; opacity: 0.7; }
+.card.combo { background: linear-gradient(135deg, #ffeb7b, #ff7eb6); color: #333; grid-column: span 2;}
+.card.combo .badge { background: #ff4f9a; color: white; }
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 12px;
+}
+.modal-content {
+  background: white;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 18px;
+  padding: 20px;
+  animation: pop 0.3s ease;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.close { position: absolute; top: 10px; right: 10px; font-size: 20px; cursor: pointer; }
+.modal-image { height: 140px; border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: #f3f3f3; }
+.modal-image img { width: 100%; height: 100%; object-fit: cover; }
+.modal h2 { margin-top: 0; font-size: 20px; }
+.ingredients { margin: 10px 0 10px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 10px; }
+.ingredients li { padding: 6px 10px; border-radius: 8px; background: #fafafa; font-size: 12px; font-weight: 500; border: 1px solid #eee; }
+.modal-subtitle { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: #999; margin-bottom: 6px; }
+.price { font-size: 20px; font-weight: 700; margin: 12px 0; color: #ff4f9a; }
+.btn { width: 100%; padding: 12px; border-radius: 999px; border: none; font-size: 14px; font-weight: 600; background: linear-gradient(135deg, #ff7eb6, #ff4f9a); color: white; cursor: pointer; }
+
+/* POPUP ÉXITO */
+.success-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 12px;
+}
+.success-content {
+  background: white;
+  padding: 24px 16px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+canvas#bgCanvas { position: fixed; inset: 0; z-index: -1; display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Feel Pizza 🍕</h1>
+  <p>Elige tu estado de ánimo y encuentra tu pizza perfecta</p>
+</header>
+
+<section class="menu">
+  <div class="card" onclick="openModal('Happy Slice','Mozzarella, piña, jamón','8.50 €',['https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80'])">
+    <div class="badge happy">Happy</div>
+    <div class="pizza-img"><img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=800&q=80" alt="Happy Slice pizza"></div>
+    <h3>Happy Slice</h3><span>Para cuando te sientes genial</span>
+  </div>
+
+  <div class="card" onclick="openModal('Chill Slice','Mozzarella, champiñones, salsa crema','8.00 €',['https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg'])">
+    <div class="badge chill">Chill</div>
+    <div class="pizza-img"><img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg" alt="Chill Slice pizza"></div>
+    <h3>Chill Slice</h3><span>Relájate y disfruta</span>
+  </div>
+
+  <div class="card" onclick="openModal('Energy Boost','Tomate, mozzarella, pepperoni, chili','9.00 €',['https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=800&q=80'])">
+    <div class="badge energy">Energy</div>
+    <div class="pizza-img"><img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=800&q=80" alt="Energy Boost pizza"></div>
+    <h3>Energy Boost</h3><span>Un extra de energía</span>
+  </div>
+
+  <div class="card" onclick="openModal('Focus Mode','Mozzarella, pollo, espinacas','9.00 €',['https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80'])">
+    <div class="badge focus">Focus</div>
+    <div class="pizza-img"><img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=800&q=80" alt="Focus Mode pizza"></div>
+    <h3>Focus Mode</h3><span>Para concentrarte</span>
+  </div>
+
+  <div class="card combo" onclick="openModal('Combo Fiesta','Pizza Margarita, Refresco','12.50 €',['https://images.pexels.com/photos/4109084/pexels-photo-4109084.jpeg'])">
+    <div class="badge happy">Combo</div>
+    <div class="pizza-img"><img src="https://images.pexels.com/photos/4109084/pexels-photo-4109084.jpeg" alt="Combo Fiesta pizza + refresco"></div>
+    <h3>Combo Fiesta</h3><span>Pizza con Refresco incluido</span>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div id="modalImagesContainer"></div>
+    <div class="close" onclick="closeModal()">✕</div>
+    <h2 id="modalTitle"></h2>
+    <p class="modal-subtitle">Ingredientes</p>
+    <ul class="ingredients" id="modalIngredients"></ul>
+    <div class="price" id="modalPrice"></div>
+    <button class="btn" onclick="confirmOrder()">Añadir al pedido</button>
+  </div>
+</div>
+
+<div class="success-popup" id="successPopup">
+  <div class="success-content">🎉 ¡Felicidades! Se ha recibido tu pedido.</div>
+</div>
+
+<canvas id="bgCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+
+const particles = [];
+const particleCount = 60;
+class Particle { constructor() { this.reset(); } reset() { this.x = Math.random() * width; this.y = Math.random() * height; this.size = 2 + Math.random() * 3; this.speedX = -0.5 + Math.random(); this.speedY = -0.5 + Math.random(); this.alpha = 0.2 + Math.random() * 0.3; } update() { this.x += this.speedX; this.y += this.speedY; if(this.x>width||this.x<0||this.y>height||this.y<0)this.reset(); } draw() { ctx.fillStyle = `rgba(255, 127, 186, ${this.alpha})`; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill(); } }
+for(let i=0;i<particleCount;i++) particles.push(new Particle());
+function animate(){ ctx.clearRect(0,0,width,height); particles.forEach(p=>{p.update();p.draw();}); requestAnimationFrame(animate); }
+animate();
+
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalIngredients = document.getElementById('modalIngredients');
+const modalPrice = document.getElementById('modalPrice');
+const modalImagesContainer = document.getElementById('modalImagesContainer');
+
+function openModal(title, ingredients, price, images){
+  modalTitle.textContent = title;
+  modalPrice.textContent = price;
+  modalImagesContainer.innerHTML = '';
+  images.forEach(src=>{ const div = document.createElement('div'); div.classList.add('modal-image'); div.innerHTML = `<img src="${src}" alt="${title}">`; modalImagesContainer.appendChild(div); });
+  modalIngredients.innerHTML = '';
+  ingredients.split(',').forEach(item=>{ const li=document.createElement('li'); li.textContent=item.trim(); modalIngredients.appendChild(li); });
+  modal.style.display='flex';
+}
+
+function closeModal(){ modal.style.display='none'; }
+modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+
+const successPopup = document.getElementById('successPopup');
+function confirmOrder(){
+  closeModal();
+  successPopup.style.display='flex';
+  setTimeout(()=>{ successPopup.style.display='none'; }, 2500);
+}
+</script>
+
+</body>
+</html>
